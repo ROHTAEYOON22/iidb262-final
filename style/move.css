@@ -1,0 +1,153 @@
+.hand {
+  pointer-events: none;
+  transform: translateX(calc(65vw + 100%));
+  transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.chair {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.chair img {
+  width: 100%;
+  height: auto;
+}
+
+.poster-items.hand-visible .hand {
+  transform: translateX(0);
+  transition-duration: 700ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes enter-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-100vw);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes enter-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(100vw);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes enter-from-red-area {
+  from {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.handmade,
+.open-time,
+.close-time,
+.year,
+.date-top,
+.date-bottom {
+  animation-duration: 700ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+}
+
+.open-time,
+.close-time,
+.date-top,
+.date-bottom {
+  animation-name: enter-from-left;
+}
+
+.handmade {
+  animation-name: enter-from-red-area;
+  animation-delay: 1s;
+}
+
+.date-top {
+  animation-delay: 1700ms;
+}
+
+.date-bottom {
+  animation-delay: 2400ms;
+}
+
+.year {
+  animation-name: enter-from-right;
+  animation-delay: 3100ms;
+}
+
+.open-time {
+  animation-delay: 3800ms;
+}
+
+.close-time {
+  animation-delay: 4500ms;
+}
+
+/* Click cue */
+.click-cue {
+  position: absolute;
+  top: 50%;
+  left: 56%;
+  z-index: 4;
+  color: var(--poster-red);
+  font-size: 5cqw;
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0.6;
+  animation: click-cue-flash 900ms ease-in-out 5.2s infinite backwards;
+}
+
+@keyframes click-cue-flash {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.poster-items.cue-dismissed .click-cue {
+  visibility: hidden;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hand {
+    transition: none;
+  }
+
+  .handmade,
+  .open-time,
+  .close-time,
+  .year,
+  .date-top,
+  .date-bottom {
+    animation: none;
+  }
+
+  .click-cue {
+    animation: none;
+  }
+}

@@ -1,9 +1,145 @@
-.wrapper {
-  margin-inline: auto;
-  max-width: 80rem;
-  padding-inline: 2.5rem;
+:root {
+  --poster-red: #cd3519;
+  --poster-white: #fff;
 }
 
-.flow > *:has(+ *) {
-  margin-block-start: 1em;
+html {
+  overflow-x: hidden;
+  background-color: var(--poster-red);
+}
+
+body {
+  position: relative;
+  max-width: 1020px;
+  min-height: 100vh;
+  margin-inline: auto;
+  overflow-x: clip;
+  background: linear-gradient(
+    to right,
+    var(--poster-red) 50%,
+    var(--poster-white) 50%
+  );
+}
+
+.poster-items {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  width: 140%;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  transform: translate(-50%, -50%);
+}
+
+.chair {
+  grid-area: 1 / 1;
+  position: relative;
+  left: 50.4%;
+  margin-top: 4.6%;
+  width: 46%;
+  height: auto;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.hand {
+  grid-area: 1 / 1;
+  position: relative;
+  left: 49.9%;
+  width: 77%;
+  height: auto;
+  z-index: 2;
+}
+
+.handmade {
+  position: absolute;
+  top: -5%;
+  right: 21.5%;
+  width: 30%;
+  height: auto;
+  z-index: 0;
+}
+
+.university span {
+  display: block;
+}
+
+@media (min-width: 700px) {
+  .poster-items {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    width: 100%;
+  }
+
+  .handmade-copy {
+    --handmade-shift-x: 0vw;
+    --handmade-shift-y: -10vh;
+    transform: translate(var(--handmade-shift-x), var(--handmade-shift-y));
+  }
+
+  .exhibition-guide {
+    --guide-shift-x: 0vw;
+    --guide-shift-y: -35vh;
+    transform: translate(var(--guide-shift-x), var(--guide-shift-y));
+  }
+}
+
+/* @media (min-width: 800px) {
+  .poster-items {
+    top: 50%;
+    width: 100%;
+  }
+} */
+
+.poster-copy {
+  position: absolute;
+  right: 0;
+  bottom: 18px;
+  left: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  column-gap: clamp(12px, 4vw, 32px);
+  box-sizing: border-box;
+  padding-inline: 30px;
+}
+
+.exhibition-guide ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exhibition-guide li {
+  margin-bottom: 0.25em;
+}
+
+.handmade-copy p {
+  margin: 0;
+}
+
+@media (min-width: 850px) {
+  .poster-items {
+    top: 50%;
+    width: 1050px;
+  }
+
+  .university {
+    font-size: 31.45px;
+  }
+
+  .handmade-copy {
+    --handmade-shift-x: 0vw;
+    --handmade-shift-y: 2vh;
+    transform: translate(var(--handmade-shift-x), var(--handmade-shift-y));
+  }
+
+  .exhibition-guide {
+    --guide-shift-x: 0vw;
+    --guide-shift-y: -30vh;
+    transform: translate(var(--guide-shift-x), var(--guide-shift-y));
+  }
 }

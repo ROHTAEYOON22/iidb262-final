@@ -1,0 +1,95 @@
+body {
+  font-family: Helvetica, sans-serif;
+}
+
+.university,
+.date-top,
+.date-bottom,
+.open-time,
+.close-time,
+.year {
+  font-weight: 900;
+}
+
+.university {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 4;
+  margin: 0;
+  color: var(--poster-white);
+  font-size: 3.7vw;
+  text-align: center;
+}
+
+.date-top,
+.date-bottom {
+  position: absolute;
+  margin: 0;
+  color: var(--poster-white);
+  font-size: 6.31cqw;
+  white-space: nowrap;
+}
+
+.date-top {
+  top: 25%;
+  left: 21%;
+  z-index: 0;
+}
+
+.date-bottom {
+  top: 34%;
+  left: 25%;
+  z-index: 3;
+}
+
+.open-time,
+.close-time {
+  position: absolute;
+  left: 20%;
+  z-index: 3;
+  width: 22%;
+  margin: 0;
+  color: var(--poster-white);
+  font-size: 2.7cqw;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.open-time {
+  bottom: 7%;
+  left: 22%;
+}
+
+.close-time {
+  bottom: 3%;
+}
+
+.year {
+  position: absolute;
+  right: 21%;
+  bottom: 11%;
+  z-index: 3;
+  margin: 0;
+  color: var(--poster-red);
+  font-size: 9cqw;
+}
+
+.exhibition-guide,
+.handmade-copy {
+  font-size: clamp(9px, 2.5vw, 13px);
+}
+
+.exhibition-guide {
+  color: var(--poster-white);
+}
+
+.handmade-copy {
+  color: var(--poster-red);
+}
+
+.exhibition-guide h2,
+.handmade-copy h2 {
+  margin: 0 0 0.5em;
+  font-size: clamp(11px, 3vw, 18px);
+}
