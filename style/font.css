@@ -33,7 +33,7 @@ body {
 
 .date-top {
   top: 25%;
-  left: 21%;
+  left: 19%;
   z-index: 0;
 }
 
@@ -46,7 +46,6 @@ body {
 .open-time,
 .close-time {
   position: absolute;
-  left: 20%;
   z-index: 3;
   width: 22%;
   margin: 0;
@@ -63,6 +62,7 @@ body {
 
 .close-time {
   bottom: 6%;
+  left: 20%;
 }
 
 .year {
@@ -94,7 +94,7 @@ body {
   font-size: 13px;
 }
 
-@media (min-width: 660px) {
+@media (min-width: 700px) {
   .exhibition-guide,
   .handmade-copy {
     font-size: 13px;
