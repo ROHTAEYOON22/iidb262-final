@@ -57,12 +57,12 @@ body {
 }
 
 .open-time {
-  bottom: 7%;
+  bottom: 10%;
   left: 22%;
 }
 
 .close-time {
-  bottom: 3%;
+  bottom: 6%;
 }
 
 .year {
@@ -75,13 +75,13 @@ body {
   font-size: 9cqw;
 }
 
-.exhibition-guide,
-.handmade-copy {
-  font-size: clamp(9px, 2.5vw, 13px);
-}
-
 .exhibition-guide {
   color: var(--poster-white);
+}
+
+.exhibition-guide,
+.handmade-copy {
+  font-size: 9px;
 }
 
 .handmade-copy {
@@ -91,5 +91,17 @@ body {
 .exhibition-guide h2,
 .handmade-copy h2 {
   margin: 0 0 0.5em;
-  font-size: clamp(11px, 3vw, 18px);
+  font-size: 13px;
+}
+
+@media (min-width: 660px) {
+  .exhibition-guide,
+  .handmade-copy {
+    font-size: 13px;
+  }
+
+  .exhibition-guide h2,
+  .handmade-copy h2 {
+    font-size: 18px;
+  }
 }

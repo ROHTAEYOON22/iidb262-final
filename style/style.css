@@ -3,16 +3,27 @@
   --poster-white: #fff;
 }
 
-html {
-  overflow-x: hidden;
-  background-color: var(--poster-red);
-}
-
 body {
   position: relative;
-  max-width: 1020px;
+  display: flex;
   min-height: 100vh;
-  margin-inline: auto;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  background: linear-gradient(
+    to right,
+    var(--poster-red) 50%,
+    var(--poster-white) 50%
+  );
+}
+
+.poster-area {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 1020px;
+  height: 812px;
+  min-height: 0;
   overflow-x: clip;
   background: linear-gradient(
     to right,
@@ -23,9 +34,9 @@ body {
 
 .poster-items {
   position: absolute;
-  top: 45%;
+  top: 365px;
   left: 50%;
-  width: 140%;
+  width: 130%;
   container-type: inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -65,23 +76,27 @@ body {
   display: block;
 }
 
-@media (min-width: 700px) {
+@media (min-width: 660px) {
+  .poster-area {
+    height: 1024px;
+  }
+
   .poster-items {
     position: absolute;
-    top: 45%;
+    top: 461px;
     left: 50%;
     width: 100%;
   }
 
   .handmade-copy {
-    --handmade-shift-x: 0vw;
-    --handmade-shift-y: -10vh;
+    --handmade-shift-x: 0px;
+    --handmade-shift-y: -102px;
     transform: translate(var(--handmade-shift-x), var(--handmade-shift-y));
   }
 
   .exhibition-guide {
-    --guide-shift-x: 0vw;
-    --guide-shift-y: -35vh;
+    --guide-shift-x: 0px;
+    --guide-shift-y: -400px;
     transform: translate(var(--guide-shift-x), var(--guide-shift-y));
   }
 }
@@ -96,7 +111,7 @@ body {
 .poster-copy {
   position: absolute;
   right: 0;
-  bottom: 18px;
+  bottom: 0px;
   left: 0;
   z-index: 5;
   display: grid;
@@ -104,7 +119,7 @@ body {
   align-items: stretch;
   column-gap: clamp(12px, 4vw, 32px);
   box-sizing: border-box;
-  padding-inline: 30px;
+  padding: 30px;
 }
 
 .exhibition-guide ol {
@@ -122,8 +137,23 @@ body {
 }
 
 @media (min-width: 850px) {
+  .curtain {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: max(0px, calc(50vw - 510px));
+    background-color: var(--poster-red);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .poster-area {
+    height: 900px;
+  }
+
   .poster-items {
-    top: 50%;
+    top: 450px;
     width: 1050px;
   }
 
@@ -132,14 +162,14 @@ body {
   }
 
   .handmade-copy {
-    --handmade-shift-x: 0vw;
-    --handmade-shift-y: 2vh;
+    --handmade-shift-x: 0px;
+    --handmade-shift-y: 30px;
     transform: translate(var(--handmade-shift-x), var(--handmade-shift-y));
   }
 
   .exhibition-guide {
-    --guide-shift-x: 0vw;
-    --guide-shift-y: -30vh;
+    --guide-shift-x: 0px;
+    --guide-shift-y: -270px;
     transform: translate(var(--guide-shift-x), var(--guide-shift-y));
   }
 }
