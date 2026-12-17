@@ -16,7 +16,6 @@ body {
   top: 24px;
   left: 24px;
   z-index: 4;
-  margin: 0;
   color: var(--poster-white);
   font-size: 3.7vw;
   text-align: center;
@@ -25,10 +24,8 @@ body {
 .date-top,
 .date-bottom {
   position: absolute;
-  margin: 0;
   color: var(--poster-white);
   font-size: 6.31cqw;
-  white-space: nowrap;
 }
 
 .date-top {
@@ -48,11 +45,8 @@ body {
   position: absolute;
   z-index: 3;
   width: 22%;
-  margin: 0;
   color: var(--poster-white);
   font-size: 2.7cqw;
-  text-align: center;
-  white-space: nowrap;
 }
 
 .open-time {
@@ -70,7 +64,6 @@ body {
   right: 21%;
   bottom: 11%;
   z-index: 3;
-  margin: 0;
   color: var(--poster-red);
   font-size: 9cqw;
 }
@@ -88,10 +81,11 @@ body {
   color: var(--poster-red);
 }
 
-.exhibition-guide h2,
-.handmade-copy h2 {
-  margin: 0 0 0.5em;
+.exhibition-guide-title,
+.handmade-title {
+  margin-bottom: 2.5px;
   font-size: 13px;
+  font-weight: 700;
 }
 
 @media (min-width: 700px) {
@@ -100,8 +94,9 @@ body {
     font-size: 13px;
   }
 
-  .exhibition-guide h2,
-  .handmade-copy h2 {
+  .exhibition-guide-title,
+  .handmade-title {
+    margin-bottom: 4.5px;
     font-size: 18px;
   }
 }

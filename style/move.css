@@ -1,63 +1,88 @@
 .hand {
   pointer-events: none;
-  transform: translateX(calc(65vw + 100%));
-  transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateX(700px);
+  transition: transform 1.5s;
+}
+
+.hand-toggle {
+  position: absolute;
+  width: 0px;
+  height: 0px;
 }
 
 .chair {
-  padding: 0;
-  border: 0;
-  background: none;
   cursor: pointer;
 }
 
-.chair img {
-  width: 100%;
-  height: auto;
-}
-
-.poster-items.hand-visible .hand {
+.hand-toggle:checked ~ .hand {
   transform: translateX(0);
-  transition-duration: 700ms;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 1.5s;
 }
 
+/* 의자 클릭을 유도하는 물음표 */
+.question {
+  position: absolute;
+  top: 50%;
+  left: 56%;
+  z-index: 4;
+  color: var(--poster-red);
+  font-size: 5cqw;
+  font-weight: 900;
+  pointer-events: none;
+  opacity: 0.6;
+  animation: question-flash 900ms 5.2s infinite backwards;
+}
+
+/* 물음표를 깜빡이게 하는 애니메이션 */
+@keyframes question-flash {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.hand-toggle:checked ~ .question {
+  visibility: hidden;
+}
+
+/* 등장 */
 @keyframes enter-from-left {
   from {
-    opacity: 0;
-    transform: translateX(-100vw);
+    transform: translateX(-700px);
   }
 
   to {
-    opacity: 1;
     transform: translateX(0);
   }
 }
 
+/*오른쪽에서 등장 */
 @keyframes enter-from-right {
   from {
-    opacity: 0;
-    transform: translateX(100vw);
+    transform: translateX(700px);
   }
 
   to {
-    opacity: 1;
     transform: translateX(0);
   }
 }
 
+/* 빨간 영역에서 등장 */
 @keyframes enter-from-red-area {
   from {
-    opacity: 0;
-    transform: translateX(-100%);
+    transform: translateX(-700px);
   }
 
   to {
-    opacity: 1;
     transform: translateX(0);
   }
 }
 
+/* 방향 */
 .handmade,
 .open-time,
 .close-time,
@@ -65,8 +90,8 @@
 .date-top,
 .date-bottom {
   animation-duration: 700ms;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   animation-fill-mode: both;
+  /* 유지 */
 }
 
 .open-time,
@@ -78,7 +103,11 @@
 
 .handmade {
   animation-name: enter-from-red-area;
-  animation-delay: 1s;
+
+  /* 등장 */
+}
+.handmade {
+  animation-delay: 1000ms;
 }
 
 .date-top {
@@ -89,65 +118,17 @@
   animation-delay: 2400ms;
 }
 
+/* 연도는 오른쪽에서 등장 */
 .year {
   animation-name: enter-from-right;
   animation-delay: 3100ms;
 }
 
+/* 운영 시간은 날짜 뒤에 순서대로 등장 */
 .open-time {
   animation-delay: 3800ms;
 }
 
 .close-time {
   animation-delay: 4500ms;
-}
-
-/* Click cue */
-.click-cue {
-  position: absolute;
-  top: 50%;
-  left: 56%;
-  z-index: 4;
-  color: var(--poster-red);
-  font-size: 5cqw;
-  font-weight: 900;
-  line-height: 1;
-  pointer-events: none;
-  opacity: 0.6;
-  animation: click-cue-flash 900ms ease-in-out 5.2s infinite backwards;
-}
-
-@keyframes click-cue-flash {
-  0%,
-  100% {
-    opacity: 0;
-  }
-
-  50% {
-    opacity: 0.6;
-  }
-}
-
-.poster-items.cue-dismissed .click-cue {
-  visibility: hidden;
-  animation: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hand {
-    transition: none;
-  }
-
-  .handmade,
-  .open-time,
-  .close-time,
-  .year,
-  .date-top,
-  .date-bottom {
-    animation: none;
-  }
-
-  .click-cue {
-    animation: none;
-  }
 }
