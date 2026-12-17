@@ -1,9 +1,3 @@
-.hand {
-  pointer-events: none;
-  transform: translateX(700px);
-  transition: transform 1.5s;
-}
-
 .hand-toggle {
   position: absolute;
   width: 0px;
@@ -14,26 +8,37 @@
   cursor: pointer;
 }
 
+.hand {
+  pointer-events: none;
+  transform: translateX(700px);
+  transition: transform 1.5s;
+}
+
 .hand-toggle:checked ~ .hand {
   transform: translateX(0);
   transition: transform 1.5s;
 }
 
-/* 의자 클릭을 유도하는 물음표 */
+/* 물음표 */
 .question {
   position: absolute;
   top: 50%;
   left: 56%;
-  z-index: 4;
+  z-index: 1;
   color: var(--poster-red);
   font-size: 5cqw;
   font-weight: 900;
-  pointer-events: none;
   opacity: 0.6;
+  /* mo */
+  pointer-events: none;
   animation: question-flash 900ms 5.2s infinite backwards;
+
+  .hand-toggle:checked ~ .question {
+    visibility: hidden;
+  }
 }
 
-/* 물음표를 깜빡이게 하는 애니메이션 */
+/* 물음표 애니메이션 */
 @keyframes question-flash {
   0%,
   100% {
@@ -43,10 +48,6 @@
   50% {
     opacity: 0.6;
   }
-}
-
-.hand-toggle:checked ~ .question {
-  visibility: hidden;
 }
 
 /* 등장 */
@@ -71,18 +72,6 @@
   }
 }
 
-/* 빨간 영역에서 등장 */
-@keyframes enter-from-red-area {
-  from {
-    transform: translateX(-700px);
-  }
-
-  to {
-    transform: translateX(0);
-  }
-}
-
-/* 방향 */
 .handmade,
 .open-time,
 .close-time,
@@ -97,15 +86,15 @@
 .open-time,
 .close-time,
 .date-top,
-.date-bottom {
+.date-bottom,
+.handmade {
   animation-name: enter-from-left;
 }
 
-.handmade {
-  animation-name: enter-from-red-area;
-
-  /* 등장 */
+.year {
+  animation-name: enter-from-right;
 }
+
 .handmade {
   animation-delay: 1000ms;
 }
@@ -118,13 +107,10 @@
   animation-delay: 2400ms;
 }
 
-/* 연도는 오른쪽에서 등장 */
 .year {
-  animation-name: enter-from-right;
   animation-delay: 3100ms;
 }
 
-/* 운영 시간은 날짜 뒤에 순서대로 등장 */
 .open-time {
   animation-delay: 3800ms;
 }

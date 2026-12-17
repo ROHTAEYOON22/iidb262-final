@@ -21,11 +21,6 @@ body {
   max-width: 1020px;
   height: 812px;
   overflow-x: clip;
-  background: linear-gradient(
-    to right,
-    var(--poster-red) 50%,
-    var(--poster-white) 50%
-  );
 }
 
 .poster-items {
@@ -33,20 +28,19 @@ body {
   top: 365px;
   left: 50%;
   width: 130%;
+  transform: translate(-50%, -50%);
   container-type: inline-size;
   /* ==== */
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  transform: translate(-50%, -50%);
 }
 
 .chair {
   grid-area: 1 / 1;
   position: relative;
-  left: 50.4%;
+  left: 27.4%;
   margin-top: 4.6%;
   width: 46%;
-  transform: translateX(-50%);
   z-index: 1;
 }
 
@@ -64,6 +58,18 @@ body {
   right: 21.5%;
   width: 30%;
   z-index: 0;
+}
+
+.poster-copy {
+  position: absolute;
+  bottom: 0px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 30px;
+}
+
+.handmade-copy {
+  padding-left: 30px;
 }
 
 @media (min-width: 700px) {
@@ -85,40 +91,20 @@ body {
   }
 }
 
-.poster-copy {
-  position: absolute;
-  bottom: 0px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  padding: 30px;
-}
-
-.handmade-copy {
-  padding-left: 30px;
-}
-
 @media (min-width: 850px) {
   .curtain {
     position: absolute;
     right: 0;
+    top: 0;
     height: 100vh;
     width: calc(50vw - 510px);
     /* 1020/2 */
     background-color: var(--poster-red);
-    z-index: 0;
-  }
-
-  .poster-area {
-    height: 900px;
+    z-index: 3;
   }
 
   .poster-items {
     top: 450px;
-    width: 1050px;
-  }
-
-  .university {
-    font-size: 31.45px;
   }
 
   .handmade-copy {
@@ -127,5 +113,13 @@ body {
 
   .exhibition-guide {
     transform: translateY(-270px);
+  }
+  /* 크기고정 */
+  .poster-area {
+    height: 900px;
+  }
+
+  .university {
+    font-size: 31.45px;
   }
 }
